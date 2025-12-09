@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Marioma! ✨</title>
+    <style>
+        /* الأساسيات والخلفية الساحرة */
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1f005c, #5b0060, #870160, #ac255e, #ca485c, #e16958, #f28e4e, #fbbd45);
+            background-size: 400% 400%;
+            animation: backgroundGradient 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        @keyframes backgroundGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            padding: 40px 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+            animation: popIn 1s ease-out;
+            /* إضافة مهمة: أقصى عرض عشان مياخدش الشاشة كلها */
+            max-width: 90%; 
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 4.5em;
+            color: #ffcc00;
+            text-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff;
+            letter-spacing: 5px;
+            margin-bottom: 5px;
+            animation: neonGlow 1.5s infinite alternate;
+            line-height: 1.2; /* عشان الكلام ميركبش فوق بعضه */
+        }
+
+        @keyframes neonGlow {
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #ff4d94, 0 0 30px #ff4d94;
+            }
+        }
+
+        p {
+            font-size: 1.5em;
+            color: #f0f0f0;
+            margin-top: 15px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .modern-heart {
+            font-size: 6em;
+            cursor: pointer;
+            margin-top: 30px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 15px #ff66aa);
+            animation: floatHeart 4s ease-in-out infinite;
+        }
+
+        .modern-heart:hover {
+            transform: scale(1.3) rotate(5deg);
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .sparkle-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #fff, 0 0 10px #ffcc00;
+            opacity: 0;
+            animation: sparkleMove 5s linear infinite;
+        }
+
+        @keyframes sparkleMove {
+            0% { transform: translate(var(--startX), var(--startY)) scale(1); opacity: 1; }
+            100% { transform: translate(var(--endX), var(--endY)) scale(0); opacity: 0; }
+        }
+
+        /* ========================================= */
+        /* 🔥 الجزء الجديد: تعديلات الموبايل 🔥      */
+        /* ========================================= */
+        
+        /* لما الشاشة تكون أصغر من 768 بكسل (موبايلات وتابلت صغير) */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 30px 20px; /* تقليل الهوامش */
+                width: 85%;         /* عشان متبقاش لازقة في الحواف */
+            }
+
+            h1 {
+                font-size: 2.5em;   /* تصغير حجم العنوان للنص تقريباً */
+                letter-spacing: 2px;
+            }
+
+            p {
+                font-size: 1.1em;   /* تصغير حجم النص الفرعي */
+            }
+
+            .modern-heart {
+                font-size: 4em;     /* تصغير القلب عشان مياخدش الشاشة كلها */
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sparkle-container" id="sparkles"></div>
+
+    <div class="container">
+        <h1 id="greeting">Happy Birthday, Marioma!</h1>
+        <p>May all your wishes come true♥️♥️🌟</p>
+        
+        <div class="modern-heart" id="myHeart">
+            💖
+        </div>
+
+        <p id="message" style="color: #00ffcc; font-weight: bold; opacity: 0; transition: opacity 0.5s;">Your heart is sparkling! Thank you! 🥂</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const heart = document.getElementById('myHeart');
+            const message = document.getElementById('message');
+            const sparklesContainer = document.getElementById('sparkles');
+
+            function createSparkles() {
+                const count = 50; 
+                for (let i = 0; i < count; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    
+                    // تحسين التوزيع: استخدام vw و vh للتوزيع الكامل
+                    const startX = Math.random() * 100 + 'vw';
+                    const startY = Math.random() * 100 + 'vh';
+                    
+                    // حركة عشوائية
+                    const endX = (Math.random() - 0.5) * 200 + 'px'; 
+                    const endY = (Math.random() - 0.5) * 200 + 'px';
+                    const duration = 2 + Math.random() * 4; 
+
+                    sparkle.style.left = startX; // استخدام left بدلاً من translate للبداية
+                    sparkle.style.top = startY;  // استخدام top بدلاً من translate للبداية
+                    
+                    sparkle.style.setProperty('--endX', endX);
+                    sparkle.style.setProperty('--endY', endY);
+                    
+                    sparkle.style.animationDuration = duration + 's';
+                    sparkle.style.animationDelay = -Math.random() * duration + 's'; 
+
+                    sparklesContainer.appendChild(sparkle);
+                }
+            }
+
+            createSparkles(); 
+
+            heart.addEventListener('click', () => {
+                heart.style.transform = 'scale(1.5) rotate(0deg)';
+                setTimeout(() => {
+                    heart.style.transform = ''; 
+                }, 200);
+
+                message.style.opacity = 1;
+                setTimeout(() => {
+                    message.style.opacity = 0;
+                }, 3000);
+            });
+        });
+    </script>
+
+</body>
+</html>
